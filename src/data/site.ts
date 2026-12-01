@@ -13,7 +13,7 @@ export const NAV_LINKS = [
 // About (3.3): value proposition and scope.
 export const ABOUT_STATEMENT = [
   "I build production backends, web platforms, and mobile apps for startups and institutions.",
-  "Covering scalable backends, responsive web platforms, cross-platform mobile apps, and intelligent AI integrations.",
+  "I am Dauda Nasir Omotola, Lagos based backend developer with a B.Eng in Electrical and Electronics Engineering from ABUAD. Backend Developer at Vens Online. Former Technical Secretary at NUESA ABUAD where I led web platform and learning infra used across the faculty. I work in Python, FastAPI, Postgres, Redis, Cloudflare, AWS and GCP, with range in React, Flutter and Firebase.",
 ];
 
 export type Tool = {
@@ -40,32 +40,11 @@ export const TOOLS: Tool[] = [
     logo: "/logos/fastapi.svg",
   },
   {
-    name: "React",
-    tags: ["FRONTEND", "UI SYSTEMS"],
-    note: "Modern, responsive client interfaces, interactive state systems, and component architectures. Fast, fluid web applications.",
-    status: "PRODUCTION",
-    logo: "/logos/react.svg",
-  },
-  {
-    name: "Flutter",
-    tags: ["CROSS-PLATFORM", "MOBILE"],
-    note: "Android-first clients for Engineering Hub, TRAKS, and NUESA Academia. One codebase, shipped to real users.",
-    status: "PRODUCTION",
-    logo: "/logos/flutter.svg",
-  },
-  {
     name: "PostgreSQL",
     tags: ["RELATIONAL DB", "SQL"],
     note: "Structured data persistence, complex relations, ACID transactions, and optimized indexing for heavy production workloads.",
     status: "PRODUCTION",
     logo: "/logos/postgresql.svg",
-  },
-  {
-    name: "Firebase",
-    tags: ["BAAS", "REALTIME", "AUTH"],
-    note: "Rapid application infrastructure: Firestore realtime synchronization, authentication, cloud storage, and push messaging.",
-    status: "PRODUCTION",
-    logo: "/logos/firebase.svg",
   },
   {
     name: "Docker",
@@ -82,22 +61,15 @@ export const TOOLS: Tool[] = [
     logo: "/logos/cloudflare.svg",
   },
   {
-    name: "Google Cloud (GCP)",
-    tags: ["CLOUD RUN", "CONTAINERS"],
-    note: "Containerized deployments and microservices via Cloud Run, managed storage pipelines, and automated cloud workloads.",
+    name: "Cloud",
+    tags: ["GCP", "AWS"],
+    note: "Containerized deployments on Cloud Run, EC2 compute, S3 object storage pipelines, and managed cloud workloads.",
     status: "PRODUCTION",
     logo: "/logos/google-cloud.svg",
   },
   {
-    name: "AWS",
-    tags: ["CLOUD INFRASTRUCTURE", "S3"],
-    note: "Resilient cloud infrastructure: EC2 compute, S3 object storage pipelines, IAM policies, and production server environments.",
-    status: "PRODUCTION",
-    logo: "/logos/aws.svg",
-  },
-  {
     name: "AI Systems",
-    tags: ["AI INTEGRATIONS", "LLM INTEGRATIONS", "RAG SYSTEMS", "DECISION MODELS"],
+    tags: ["AI INTEGRATIONS", "LLM INTEGRATIONS", "RAG SYSTEMS"],
     note: "I implement language models into products: retrieval augmented generation systems, embeddings, and the decision models behind user-facing features.",
     status: "ACTIVE TOOL",
     logo: "/logos/ai.svg",
@@ -201,8 +173,8 @@ export const PROJECTS: ProjectEntry[] = [
   },
   {
     id: "nuesa",
-    title: "NUESA Academia Engine",
-    line: "The engine is the learning backend for the Faculty of Engineering at ABUAD. A Cloudflare Worker of 461 lines sends each document to R2 storage. Gemini indexes the syllabus and Redis caches the result.",
+    title: "NUESA Academia",
+    line: "NUESA Academia is the learning backend for the Faculty of Engineering at ABUAD. A Cloudflare Worker of 461 lines sends each document to R2 storage. Gemini indexes the syllabus and Redis caches the result.",
     href: "/projects/nuesa-academia",
     visual: {
       src: "/projects/nuesa-academia.jpg",

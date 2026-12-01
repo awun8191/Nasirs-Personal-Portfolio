@@ -503,7 +503,7 @@ export const engineeringHubStudy: CaseStudy = {
     {
       index: "03",
       title: "The Product",
-      body: "The product is structured around a continuous learning loop across four key surfaces which include searchable course question banks rendered with LaTeX equations, an automated wrong-answer recycling engine that converts missed quiz problems into spaced-repetition flashcards, an on-demand AI tutor powered by Gemini to break down complex proofs, and daily streak tracking to sustain study habits across semester exam cycles.",
+      body: "The product is structured around a continuous learning loop across four key surfaces which include searchable course question banks rendered with LaTeX equations, an automated wrong-answer recycling system that converts missed quiz problems into spaced-repetition flashcards, an on-demand AI tutor powered by Gemini to break down complex proofs, and daily streak tracking to sustain study habits across semester exam cycles.",
       ruled: [
         { label: "QUESTION BANKS", value: "MCQ + THEORY + CALCULATION, KATEX RENDERED" },
         { label: "FLASHCARDS", value: "WRONG ANSWERS RETURN SOONER, SM-2 EASE" },
@@ -514,7 +514,7 @@ export const engineeringHubStudy: CaseStudy = {
     },
     {
       index: "04",
-      title: "The Adaptive Engine",
+      title: "The Adaptive System",
       body: "The adaptive grading system computes state updates server-side to maintain complete anti-cheat integrity. Each response is processed through a Cloudflare Durable Object that coordinates per-user learning states in D1. The pure BKT algorithm updates the probability of mastery based on prior knowledge, learning rate, slip factor, and guess chance. Memory stability dynamically scales with verified reviews, calculating optimal review intervals so questions return precisely when memory decay begins.",
       mono: [
         {
@@ -579,7 +579,7 @@ export const engineeringHubStudy: CaseStudy = {
             { key: "AiTokenCeiling", label: "AI TUTOR CONTEXT CEILING", value: "1,024 TOKENS" },
             { key: "StorageLimit", label: "EDGE D1 STORAGE CEILING", value: "500 MB" },
             { key: "SpacedRepetitionMin", label: "SPACED REPETITION BUFFER", value: "0.25 DAYS (6 HR)" },
-            { key: "GradingAuthority", label: "GRADING ENGINE VALIDATION", value: "SERVER-AUTHORITATIVE" },
+            { key: "GradingAuthority", label: "GRADING VALIDATION", value: "SERVER-AUTHORITATIVE" },
           ],
         },
       ],
@@ -789,7 +789,7 @@ export const ragStudy: CaseStudy = {
   title: "RAG Data Pipeline",
   meta: "INGESTION + RETRIEVAL / V1.4.2-STABLE",
   description:
-    "A high-throughput, semantically aware ingestion engine designed for deterministic RAG at scale. 2,000+ PDFs become 1M+ semantic chunks through hybrid OCR and BGE-M3 embeddings, and retrieval is deliberately scoped to known domains so AI output stays reproducible.",
+    "A high-throughput, semantically aware ingestion pipeline designed for deterministic RAG at scale. 2,000+ PDFs become 1M+ semantic chunks through hybrid OCR and BGE-M3 embeddings, and retrieval is deliberately scoped to known domains so AI output stays reproducible.",
   hero: {
     field: "ink",
     versionBadge: "V1.4.2-STABLE",
@@ -803,7 +803,7 @@ export const ragStudy: CaseStudy = {
     {
       index: "01",
       title: "Overview",
-      body: "Three design goals govern the pipeline: accuracy over breadth, cost awareness, and determinism. The engine strictly reflects only uploaded academic materials, minimizes repeated embedding and token usage via caching, and ensures reproducible AI outputs for consistency.",
+      body: "Three design goals govern the pipeline: accuracy over breadth, cost awareness, and determinism. The pipeline strictly reflects only uploaded academic materials, minimizes repeated embedding and token usage via caching, and ensures reproducible AI outputs for consistency.",
       ruled: [
         { label: "ACCURACY OVER BREADTH", value: "STRICTLY UPLOADED ACADEMIC MATERIALS" },
         { label: "COST AWARENESS", value: "CHUNK-LEVEL HASH CACHING" },

@@ -11,7 +11,6 @@ import type { ProjectEntry } from "../data/site";
 const DISPLAY_ORDER = [
   "vigil",
   "engineering-hub",
-  "queen-brique",
   "elegant-radiance-luxe",
   "rag",
   "nuesa-website",

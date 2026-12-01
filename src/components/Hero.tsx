@@ -9,7 +9,7 @@ export default function Hero() {
     <section id="hero" className="hero-min relative flex flex-col justify-end overflow-hidden">
       <div className="relative z-10 mx-auto w-full max-w-[1200px] px-6 pb-[clamp(48px,8vh,96px)] md:px-10">
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-ink-soft md:text-sm">
-          Full Stack Software Developer
+          Backend Software Developer
         </p>
         <h1 className="mt-5 font-sans text-[clamp(3.5rem,12vw,11rem)] font-bold uppercase leading-[0.88] tracking-[-0.03em] text-accent">
           Dauda
