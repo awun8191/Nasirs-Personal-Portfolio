@@ -98,8 +98,8 @@ export const PROJECTS: ProjectEntry[] = [
     href: "/projects/vigil",
     githubUrl: "https://github.com/awun8191/vigil",
     visual: {
-      src: "/projects/vigil.webp",
-      alt: "Vigil web client briefing with action cards and run limits",
+      src: "/projects/vigil-dashboard.png",
+      alt: "Vigil home dashboard with briefing, tasks, memory and usage panels",
     },
   },
   {
