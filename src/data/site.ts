@@ -469,6 +469,6 @@ export const CONTACTS = [
 ];
 
 export const CLOSING_SIGN_OFF =
-  "Every system begins with a single line.";
+  "Every good product begins with a good plan.";
 
 export const STATUS_LINE = "Open to collaboration";
