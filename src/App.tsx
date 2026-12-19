@@ -5,6 +5,7 @@ import Hero from "./components/Hero";
 import ToolsMarquee from "./components/ToolsMarquee";
 import About from "./components/About";
 import Projects from "./components/Projects";
+import Skills from "./components/Skills";
 import Closing from "./components/Closing";
 import { useRoute } from "./router";
 
@@ -33,6 +34,7 @@ function HomePage() {
         <ToolsMarquee />
         <About />
         <Projects />
+        <Skills />
         <Closing />
       </main>
     </>

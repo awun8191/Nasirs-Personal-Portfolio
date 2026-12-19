@@ -4,8 +4,14 @@ import { CONTACTS, CLOSING_SIGN_OFF, STATUS_LINE } from "../data/site";
 
 const EMAIL = "nasirdaud2015@gmail.com";
 
+const CONTACT_LOGOS: Record<string, string> = {
+  Email: "/logos/gmail.svg",
+  GitHub: "/logos/github.svg",
+  LinkedIn: "/logos/linkedin.svg",
+};
+
 // Dark crosshair-grid finale with editorial serif sign-off, Button-in-Button
-// email pill, inline copy confirmation, and oversized bottom-cropped "DAUDA NASIR."
+// email pill, official platform logos, and full-width "DAUDA NASIR." wordmark.
 export default function Closing() {
   const [copied, setCopied] = useState(false);
 
@@ -35,8 +41,14 @@ export default function Closing() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${EMAIL}`}
-                className="group pressable inline-flex h-12 items-center gap-4 rounded-full bg-white pl-6 pr-2 text-sm font-medium text-ink transition-colors hover:bg-white/92"
+                className="group pressable inline-flex h-12 items-center gap-3 rounded-full bg-white pl-5 pr-2 text-sm font-medium text-ink transition-colors hover:bg-white/92"
               >
+                <img
+                  src="/logos/gmail.svg"
+                  alt=""
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 object-contain"
+                />
                 <span>{EMAIL}</span>
                 <span
                   aria-hidden="true"
@@ -58,27 +70,38 @@ export default function Closing() {
 
           <Reveal delay={0.08} className="lg:justify-self-end">
             <div className="flex flex-col gap-1 sm:flex-row sm:gap-8 lg:flex-col lg:gap-1.5">
-              {CONTACTS.map((contact) => (
-                <a
-                  key={contact.label}
-                  href={contact.href}
-                  target={contact.href.startsWith("http") ? "_blank" : undefined}
-                  rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  aria-label={
-                    contact.label === "Email"
-                      ? "Send email to Dauda Nasir"
-                      : `Visit Dauda Nasir on ${contact.label}`
-                  }
-                  className="inline-flex min-h-11 items-center gap-2.5 text-base text-white/80 transition-colors hover:text-white"
-                >
-                  <span className="link-underline">{contact.label}</span>
-                  {contact.href.startsWith("http") && (
-                    <span aria-hidden="true" className="text-white/45">
-                      ↗
-                    </span>
-                  )}
-                </a>
-              ))}
+              {CONTACTS.map((contact) => {
+                const logo = CONTACT_LOGOS[contact.label];
+                return (
+                  <a
+                    key={contact.label}
+                    href={contact.href}
+                    target={contact.href.startsWith("http") ? "_blank" : undefined}
+                    rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    aria-label={
+                      contact.label === "Email"
+                        ? "Send email to Dauda Nasir"
+                        : `Visit Dauda Nasir on ${contact.label}`
+                    }
+                    className="inline-flex min-h-11 items-center gap-3 text-base text-white/80 transition-colors hover:text-white"
+                  >
+                    {logo && (
+                      <img
+                        src={logo}
+                        alt=""
+                        aria-hidden="true"
+                        className="h-5 w-5 shrink-0 object-contain"
+                      />
+                    )}
+                    <span className="link-underline">{contact.label}</span>
+                    {contact.href.startsWith("http") && (
+                      <span aria-hidden="true" className="text-white/45">
+                        ↗
+                      </span>
+                    )}
+                  </a>
+                );
+              })}
             </div>
 
             <p className="mt-7 inline-flex items-center gap-2.5 text-sm text-white/60">
@@ -90,16 +113,15 @@ export default function Closing() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/45">
           <span>© 2026 Dauda Nasir</span>
-          <span>ABUAD · Nigeria</span>
         </div>
       </div>
 
-      {/* Oversized bottom-cropped editorial display wordmark */}
+      {/* Full-width editorial display wordmark, shifted up so the full name sits cleanly in view */}
       <div
         aria-hidden="true"
-        className="mt-12 select-none overflow-hidden px-3 md:mt-16 md:px-6"
+        className="mt-12 select-none px-3 pb-6 md:mt-16 md:px-6 md:pb-10"
       >
-        <p className="-mb-[0.14em] whitespace-nowrap text-center font-serif text-[clamp(2.4rem,12vw,13rem)] font-normal uppercase leading-[0.88] tracking-[-0.025em] text-white">
+        <p className="whitespace-nowrap text-center font-serif text-[clamp(2.2rem,11.2vw,12rem)] font-normal uppercase leading-[0.95] tracking-[-0.025em] text-white">
           Dauda Nasir<span className="text-accent-bright">.</span>
         </p>
       </div>

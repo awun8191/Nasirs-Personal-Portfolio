@@ -9,11 +9,14 @@ import type { ProjectCategory, ProjectEntry } from "../data/site";
 // staggered 2-column editorial gallery with minimal, calm typography.
 
 const DISPLAY_ORDER = [
+  "vens",
   "vigil",
   "engineering-hub",
   "awun",
   "elegant-radiance-luxe",
   "rag",
+  "soiling-detection",
+  "traks",
   "nuesa",
   "queen-brique",
   "nuesa-website",
@@ -43,14 +46,6 @@ function getSecondaryLinks(entry: ProjectEntry): SecondaryLink[] {
 function EngineeringHubVisual() {
   return (
     <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#0c1210] px-6 pt-8">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 70% 65% at 50% 85%, rgba(16, 185, 129, 0.22), transparent 72%)",
-        }}
-      />
       <div className="relative flex items-end justify-center gap-3 md:gap-4">
         <div className="w-[26%] -rotate-3 translate-y-4 overflow-hidden rounded-t-[14px] border border-white/15 bg-white shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-0.5 group-hover:-rotate-6">
           <img
@@ -86,10 +81,13 @@ function EngineeringHubVisual() {
   );
 }
 
-// Flagship full-width spread for Vigil so its minimalist white UI floats
-// inside a tactile Double-Bezel stage rather than blending into a white card.
+// Flagship full-width spread for the lead project so it anchors the top of Selected Projects.
 function FlagshipSpread({ entry }: { entry: ProjectEntry }) {
+  const isCaseStudy = entry.href.startsWith("/");
+  const primaryLabel = isCaseStudy ? "Read case study" : "Visit live site";
   const secondary = getSecondaryLinks(entry);
+  const isDarkBrand = entry.id === "vens";
+
   return (
     <Reveal className="mb-20 md:mb-28">
       <article
@@ -98,7 +96,9 @@ function FlagshipSpread({ entry }: { entry: ProjectEntry }) {
       >
         <a
           href={entry.href}
-          aria-label={`Read the ${entry.title} case study`}
+          target={isCaseStudy ? undefined : "_blank"}
+          rel={isCaseStudy ? undefined : "noopener noreferrer"}
+          aria-label={isCaseStudy ? `Read the ${entry.title} case study` : `Visit ${entry.title}`}
           className="bezel-light block lg:col-span-7"
         >
           <div className="bezel-light-core">
@@ -108,35 +108,40 @@ function FlagshipSpread({ entry }: { entry: ProjectEntry }) {
                 alt={entry.visual.alt}
                 loading="lazy"
                 decoding="async"
-                className="gallery-card-media aspect-[16/10] w-full object-cover object-top"
+                className={`gallery-card-media aspect-[16/10] w-full ${
+                  isDarkBrand
+                    ? "bg-black object-contain p-4 md:p-6"
+                    : entry.visual.contain
+                    ? "bg-white object-contain p-5 md:p-7"
+                    : "object-cover object-top"
+                }`}
               />
             )}
           </div>
         </a>
 
         <div className="lg:col-span-5">
-          <p className="text-sm font-medium text-accent-deep">Flagship · Open source</p>
+          <p className="text-sm font-medium text-accent-deep">{entry.fact}</p>
           <h3 className="mt-2 font-serif text-[clamp(2.25rem,3.6vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.02em] text-ink text-balance">
             {entry.title}
           </h3>
           <p className="mt-4 max-w-[44ch] text-base leading-[1.65] text-ink-soft text-pretty">
             {entry.line}
           </p>
-          <p className="mt-5 text-sm text-muted">
-            46 API paths · 612 tests · PostgreSQL 16 + Docker
-          </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href={entry.href}
+              target={isCaseStudy ? undefined : "_blank"}
+              rel={isCaseStudy ? undefined : "noopener noreferrer"}
               className="group/cta pressable inline-flex h-12 items-center gap-4 rounded-full bg-ink pl-6 pr-2 text-sm font-medium text-white transition-colors hover:bg-ink/90"
             >
-              <span>Read case study</span>
+              <span>{primaryLabel}</span>
               <span
                 aria-hidden="true"
                 className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/cta:translate-x-0.5"
               >
-                →
+                {isCaseStudy ? "→" : "↗"}
               </span>
             </a>
 
@@ -197,7 +202,9 @@ function GalleryCard({
                   loading="lazy"
                   decoding="async"
                   className={`gallery-card-media aspect-[16/10] w-full ${
-                    entry.visual.contain
+                    entry.id === "vens"
+                      ? "bg-black object-contain p-4 md:p-6"
+                      : entry.visual.contain
                       ? "bg-white object-contain p-5 md:p-7"
                       : "object-cover object-top"
                   }`}
@@ -272,7 +279,7 @@ export default function Projects() {
       ? ordered
       : ordered.filter((p) => p.categories.includes(filter));
 
-  const flagship = visible.find((p) => p.id === "vigil") ?? null;
+  const flagship = visible.find((p) => p.id === "vens") ?? visible.find((p) => p.id === "vigil") ?? null;
   const gridItems = flagship ? visible.filter((p) => p.id !== flagship.id) : visible;
 
   return (
@@ -286,10 +293,10 @@ export default function Projects() {
           <div className="flex flex-col gap-8 border-b border-hairline pb-10 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <h2 className="font-serif text-[clamp(2.4rem,5vw,4.25rem)] font-normal leading-[1.06] tracking-[-0.025em] text-ink text-balance">
-                Selected systems
+                Selected projects
               </h2>
               <p className="mt-3 max-w-[48ch] text-base text-ink-soft">
-                Eight shipped builds spanning self-hosted AI runtimes, edtech platforms, and hybrid cloud commerce.
+                Eleven shipped builds spanning campus marketplaces, self-hosted AI runtimes, community safety, embedded ML, edtech platforms, and hybrid cloud commerce.
               </p>
             </div>
 

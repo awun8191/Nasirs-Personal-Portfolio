@@ -35,7 +35,7 @@ function BackLink({ dark = false }: { dark?: boolean }) {
   );
 }
 
-// Clean editorial case study header — zero uppercase kicker or slash-meta clutter.
+// Clean editorial case study header with no uppercase kicker or slash-meta clutter.
 export function CaseHeader({ study }: { study: CaseStudy }) {
   return (
     <div className="flex flex-col gap-5">

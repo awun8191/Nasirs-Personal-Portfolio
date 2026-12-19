@@ -5,18 +5,144 @@
 export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Work", href: "#projects" },
+  { label: "Skills", href: "#skills" },
 ];
 
 // About: value proposition and scope.
 export const ABOUT_STATEMENT = [
   "I engineer production backends, web platforms, and mobile apps for startups and institutions.",
-  "Electrical and Electronics Engineering graduate from ABUAD — bridging scalable APIs, edge storage, cross-platform mobile apps, and AI-integrated workflows.",
+  "Electrical and Electronics Engineering graduate from ABUAD, bridging scalable APIs, edge storage, cross-platform mobile apps, and AI-integrated workflows.",
 ];
 
 export const CREDENTIALS = [
-  { label: "Shipped", value: "8 production & open-source systems" },
+  { label: "Shipped", value: "11 production & open-source systems" },
   { label: "Scale", value: "2,000+ textbooks & 1M+ semantic chunks indexed" },
   { label: "Architecture", value: "Zero-baseline-cost edge & cloud backends" },
+];
+
+export type SkillCardItem = {
+  name: string;
+  logo?: string;
+  note: string;
+};
+
+export type SkillCluster = {
+  title: string;
+  items: SkillCardItem[];
+};
+
+export const SKILL_CLUSTERS: SkillCluster[] = [
+  {
+    title: "Backend",
+    items: [
+      {
+        name: "Python",
+        logo: "/logos/python.svg",
+        note: "Core language across backend services and the 2,000+ PDF ingestion pipeline.",
+      },
+      {
+        name: "FastAPI",
+        logo: "/logos/fastapi.svg",
+        note: "Async, typed REST APIs powering Vigil, NUESA Academia, AWUN, and TRAKS.",
+      },
+      {
+        name: "PostgreSQL",
+        logo: "/logos/postgresql.svg",
+        note: "Relational persistence, job queues, and pgvector state for production workloads.",
+      },
+    ],
+  },
+  {
+    title: "Frontend and mobile",
+    items: [
+      {
+        name: "React",
+        logo: "/logos/react.svg",
+        note: "Responsive web interfaces, client state systems, and production storefronts.",
+      },
+      {
+        name: "Flutter",
+        logo: "/logos/flutter.svg",
+        note: "Cross-platform Android-first apps shipped to students on Google Play.",
+      },
+    ],
+  },
+  {
+    title: "Cloud and infrastructure",
+    items: [
+      {
+        name: "Google Cloud",
+        logo: "/logos/google-cloud.svg",
+        note: "Containerized services on Cloud Run with zero-scale baseline economics.",
+      },
+      {
+        name: "Cloudflare",
+        logo: "/logos/cloudflare.svg",
+        note: "Workers, D1 SQLite, R2 object storage, Queues, and Vectorize at the edge.",
+      },
+      {
+        name: "AWS",
+        logo: "/logos/aws.svg",
+        note: "Compute instances, S3 storage pipelines, and IAM production environments.",
+      },
+      {
+        name: "Docker",
+        logo: "/logos/docker.svg",
+        note: "Multi-stage container builds and isolated execution sandboxes in Vigil.",
+      },
+      {
+        name: "Firebase",
+        logo: "/logos/firebase.svg",
+        note: "Identity verification, Firestore realtime sync, and push messaging.",
+      },
+    ],
+  },
+  {
+    title: "AI systems",
+    items: [
+      {
+        name: "Gemini",
+        logo: "/logos/ai.svg",
+        note: "Syllabus indexing, multimodal OCR fallback, and structured generation.",
+      },
+      {
+        name: "OpenAI",
+        logo: "/logos/openai.svg",
+        note: "Tool-calling agent loops and structured JSON workflows in production.",
+      },
+      {
+        name: "Anthropic",
+        logo: "/logos/anthropic.svg",
+        note: "Long-context reasoning and multi-step agent verification.",
+      },
+      {
+        name: "Meta",
+        logo: "/logos/meta.svg",
+        note: "Open-weights Llama models evaluated for local and private inference.",
+      },
+      {
+        name: "Qwen",
+        logo: "/logos/qwen.svg",
+        note: "Open-weights multilingual and coding models for self-hosted pipelines.",
+      },
+      {
+        name: "RAG pipelines",
+        note: "2,000+ academic PDFs turned into 1M+ deduplicated semantic chunks.",
+      },
+      {
+        name: "Decision models",
+        note: "XGBoost classifiers and Bayesian Knowledge Tracing adaptive scoring.",
+      },
+      {
+        name: "LLM integrations",
+        note: "Resumable tool-calling loops with human approval gates and sandboxing.",
+      },
+      {
+        name: "Embeddings",
+        note: "BGE-M3 dense vectors and sub-500ms cosine similarity retrieval.",
+      },
+    ],
+  },
 ];
 
 export type ProjectCategory = "AI / BACKEND" | "WEB" | "MOBILE";
@@ -148,6 +274,21 @@ export type ProjectEntry = {
 
 export const PROJECTS: ProjectEntry[] = [
   {
+    id: "vens",
+    title: "VENS",
+    line: "VENS is a campus marketplace where students buy, sell, and get items delivered on campus. Built as a fast, mobile-first storefront with instant search and ordering.",
+    href: "https://store.vensonline.com/shop",
+    tags: ["NEXT.JS", "MARKETPLACE", "PWA"],
+    categories: ["WEB"],
+    fact: "Campus Marketplace · Live",
+    liveUrl: "https://store.vensonline.com/shop",
+    visual: {
+      src: "/projects/vens.jpg",
+      alt: "VENS brand banner reading vens. Everything. Sorted.",
+      contain: true,
+    },
+  },
+  {
     id: "vigil",
     title: "Vigil",
     line: "Vigil is a self-hosted assistant that watches your inbox, tasks, and deadlines. It sends an action card for each event and runs the approved work in a Docker sandbox. A paused run keeps its state in PostgreSQL, not in memory.",
@@ -244,6 +385,33 @@ export const PROJECTS: ProjectEntry[] = [
     },
   },
   {
+    id: "soiling-detection",
+    title: "Soiling Detection System",
+    line: "An off-grid, sensor-only system that keeps solar panels clean in Harmattan dust. A Raspberry Pi Pico runs an always-on 2.64 mW trigger, and a Pi Zero 2 W wakes on alarm to confirm soiling with XGBoost.",
+    href: "/projects/soiling-detection",
+    tags: ["PI PICO", "XGBOOST", "EMBEDDED AI"],
+    categories: ["AI / BACKEND"],
+    fact: "99.98% Accuracy · 2.64 mW",
+    visual: {
+      src: "/projects/soiling-prototype.jpg",
+      alt: "Soiling Detection System wiring diagram with solar panel, Raspberry Pi Pico, and sensors",
+      contain: true,
+    },
+  },
+  {
+    id: "traks",
+    title: "TRAKS",
+    line: "A community-powered incident reporting and SOS platform. Users report incidents with geolocation, verify alerts collectively, and search past reports by meaning through Cloudflare Vectorize in under 500ms.",
+    href: "/projects/traks",
+    tags: ["FLUTTER", "FASTAPI", "VECTORIZE"],
+    categories: ["MOBILE", "AI / BACKEND"],
+    fact: "Vector Search <500ms",
+    visual: {
+      src: "/projects/traks-app.png",
+      alt: "TRAKS mobile incident reporting and safety map app mockup",
+    },
+  },
+  {
     id: "nuesa-website",
     title: "NUESA Engineering Portal",
     line: "The portal is the website for the Faculty of Engineering at ABUAD. It holds a digital library of 2,000 textbooks for nine departments. Cloudflare sends each book to the reader.",
@@ -293,14 +461,6 @@ export const PROJECTS: ProjectEntry[] = [
     },
   },
 ];
-
-// Only dark/editorial photographic visuals run full-bleed in the dark Hero slider.
-export const HERO_FEATURED_IDS = [
-  "awun",
-  "nuesa",
-  "queen-brique",
-  "elegant-radiance-luxe",
-] as const;
 
 export const CONTACTS = [
   { label: "Email", href: "mailto:nasirdaud2015@gmail.com" },
