@@ -16,35 +16,8 @@ export default function TraksCaseStudy() {
       slug={study.slug}
       hero={
         <section className="mt-10">
-          <div className="flex items-start gap-6 md:items-start md:gap-12">
-            {/* SOS square motif: flat red square, white mono SOS.
-                Mobile (spec 7): 48px left of the kicker. Desktop (spec 6.2):
-                64px left of the title block. */}
-            <div
-              aria-hidden
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-case-accent md:h-16 md:w-16"
-            >
-              <span className="font-mono text-lg font-bold tracking-[0.1em] text-white">
-                SOS
-              </span>
-            </div>
-            <div className="flex-1">
-              <CaseHeader study={study} />
-            </div>
-          </div>
-          <div className="mt-8 flex items-baseline gap-3">
-            <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-              <span
-                aria-hidden
-                className="inline-block h-1 w-1 rounded-full bg-case-accent"
-              />
-              STATUS / SYSTEM NOMINAL
-            </span>
-            <span className="hidden font-mono text-xs uppercase tracking-[0.18em] text-muted md:inline">
-              · V2.3.0-STABLE
-            </span>
-          </div>
-          <div className="mt-8">
+          <CaseHeader study={study} />
+          <div className="mt-10">
             {study.hero?.headlineMetrics?.map((m) => (
               <HeroMetric key={m.key} metric={m} />
             ))}

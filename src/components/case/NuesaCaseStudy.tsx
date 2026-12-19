@@ -25,17 +25,16 @@ export default function NuesaCaseStudy() {
                 ))}
               </div>
             </div>
-            <figure className="w-full max-w-[560px] shrink-0 md:max-w-[46%]">
-              <div className="overflow-hidden rounded-sm border border-card-border">
-                <img
-                  src="/projects/nuesa-academia.jpg"
-                  alt="NUESA Academia live dashboard showing syllabus coverage across the faculty"
-                  className="aspect-[16/10] w-full object-cover"
-                />
+            <figure className="w-full max-w-[600px] shrink-0 md:max-w-[48%]">
+              <div className="bezel-light">
+                <div className="bezel-light-core">
+                  <img
+                    src="/projects/nuesa-academia.jpg"
+                    alt="NUESA Academia live dashboard showing syllabus coverage across the faculty"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
               </div>
-              <figcaption className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-                LIVE DASHBOARD / SYLLABUS COVERAGE
-              </figcaption>
             </figure>
           </div>
         </section>

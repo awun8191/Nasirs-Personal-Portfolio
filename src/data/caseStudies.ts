@@ -354,7 +354,7 @@ export const traksStudy: CaseStudy = {
   accentClass: "case-red",
   kicker: "COMMUNITY SAFETY PLATFORM",
   title: "TRAKS",
-  meta: "INCIDENT REPORTING + SOS / V2.3.0-STABLE",
+  meta: "Incident reporting and SOS platform",
   description:
     "A community-powered incident reporting and SOS platform. Users report incidents with their location, reverse geocoding enriches the report with address metadata, and the community collectively verifies reports instead of a centralized moderation team. Verified incidents become searchable by meaning through Cloudflare Vectorize.",
   hero: {
@@ -787,12 +787,11 @@ export const ragStudy: CaseStudy = {
   accentClass: "case-cyan",
   kicker: "AI INFRASTRUCTURE MANIFEST",
   title: "RAG Data Pipeline",
-  meta: "INGESTION + RETRIEVAL / V1.4.2-STABLE",
+  meta: "Academic PDF ingestion and retrieval",
   description:
     "A high-throughput, semantically aware ingestion engine designed for deterministic RAG at scale. 2,000+ PDFs become 1M+ semantic chunks through hybrid OCR and BGE-M3 embeddings, and retrieval is deliberately scoped to known domains so AI output stays reproducible.",
   hero: {
     field: "ink",
-    versionBadge: "V1.4.2-STABLE",
     headlineMetrics: [
       { key: "SemanticChunks", label: "SEMANTIC CHUNKS", value: "1M+" },
       { key: "PdfsIngested", label: "PDFS INGESTED", value: "2,000+" },

@@ -38,53 +38,26 @@ export default function AwunCaseStudy() {
       slug={study.slug}
       hero={
         <section className="mt-10">
-          {/* Mobile chapter rail: horizontal chip row above the hero (spec 7) */}
-          <div className="mb-8 flex flex-wrap gap-2 md:hidden">
-            {chapters.map((ch) => (
-              <a
-                key={ch.index}
-                href={`#ch-${ch.index.replace("CH. ", "0")}`}
-                className="flex min-h-11 items-center rounded-sm border border-case-accent/40 px-3 py-1 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-case-accent-deep"
-              >
-                {ch.index}
-              </a>
-            ))}
-          </div>
-          <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
+          <div className="flex flex-col-reverse gap-10 md:flex-row md:items-start md:justify-between">
             <div className="flex-1">
               <CaseHeader study={study} />
-              {/* System facts as ruled rows (no metrics) */}
               <div className="mt-8">
-                <RuledRows
-                  rows={[
-                    { label: "SYSTEM FACT 01", value: "AI STOREFRONT CREATION" },
-                    { label: "SYSTEM FACT 02", value: "PAYMENT VERIFICATION" },
-                    { label: "SYSTEM FACT 03", value: "INVENTORY MANAGEMENT" },
-                  ]}
-                />
-              </div>
-              {/* Flow strip motif */}
-              <div className="mt-8">
-                <FlowBand segments={["CLIENT", "API", "WORKER", "D1 / R2"]} />
+                <FlowBand segments={["Client", "API", "Worker", "D1 / R2"]} />
               </div>
             </div>
-          {/* Desktop sticky chapter rail */}
-          <nav
-            aria-label="Chapters"
-            className="sticky top-24 hidden w-40 shrink-0 flex-col gap-2 self-start md:flex"
-          >
-            {chapters.map((ch) => (
-              <a
-                key={ch.index}
-                href={`#ch-${ch.index.replace("CH. ", "0")}`}
-                className="relative py-2 font-mono text-xs uppercase tracking-[0.14em] text-muted link-underline hover:text-case-accent-deep"
-              >
-                {ch.index} / {ch.title}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </section>
+            <figure className="w-full max-w-[600px] shrink-0 md:max-w-[48%]">
+              <div className="bezel-light">
+                <div className="bezel-light-core">
+                  <img
+                    src="/projects/awun.webp"
+                    alt="AWUN landing page hero and vendor dashboard preview"
+                    className="aspect-[16/10] w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+            </figure>
+          </div>
+        </section>
       }
       sections={
         <>

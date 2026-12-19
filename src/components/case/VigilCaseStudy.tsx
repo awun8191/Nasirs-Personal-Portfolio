@@ -25,17 +25,16 @@ export default function VigilCaseStudy() {
                 ))}
               </div>
             </div>
-            <figure className="w-full max-w-[560px] shrink-0 md:max-w-[46%]">
-              <div className="overflow-hidden rounded-sm border border-card-border">
-                <img
-                  src="/projects/vigil.webp"
-                  alt="Vigil web client showing the daily briefing with action cards and run limits"
-                  className="aspect-[16/10] w-full object-cover object-top"
-                />
+            <figure className="w-full max-w-[600px] shrink-0 md:max-w-[48%]">
+              <div className="bezel-light">
+                <div className="bezel-light-core">
+                  <img
+                    src="/projects/vigil.webp"
+                    alt="Vigil web client showing the daily briefing with action cards and run limits"
+                    className="aspect-[16/10] w-full object-cover object-top"
+                  />
+                </div>
               </div>
-              <figcaption className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-                WEB CLIENT / DAILY BRIEFING
-              </figcaption>
             </figure>
           </div>
         </section>

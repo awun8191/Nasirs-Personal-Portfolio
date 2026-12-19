@@ -3,31 +3,30 @@
 @tailwind utilities;
 
 /* ============================================================
-   Swiss International (pure)
-   Tokens from docs/DESIGN-SYSTEM.md section 1.
-   White canvas, ink text, one blue accent family. Sharp geometry,
-   hairline borders, flat surfaces, no hard shadows. The grid and
-   the type carry the page, not decoration.
+   Hybrid Editorial Swiss (v4 — Awwwards / Impeccable Pass)
+   Deep OLED obsidian (#060608) + stark museum white (#FFFFFF)
+   gallery interlude + committed blue brand accent (#2563EB).
+   Three-voice type: Hedvig Letters Serif (editorial display),
+   General Sans (structure & prose), JetBrains Mono (precision).
    ============================================================ */
 
 :root {
-  /* Color (1.1). Channels, not hex: Tailwind only applies an opacity
-     modifier (bg-canvas/90, hover:bg-ink/[0.03]) when the token resolves to
-     channel values. A bare var() hex silently drops the modifier, which is
-     how the fixed header lost its fill over the ink band.
-     White dominant canvas, near-black ink, blue accent. */
   --color-canvas-rgb: 255 255 255;
-  --color-surface-rgb: 255 255 255;
+  --color-surface-rgb: 247 248 250;
+  --color-obsidian-rgb: 6 6 8;
+  --color-obsidian-elevated-rgb: 14 15 19;
   --color-ink-rgb: 17 17 17;
   --color-ink-soft-rgb: 63 63 70;
-  --color-muted-rgb: 107 114 128;
+  --color-muted-rgb: 100 106 117;
   --color-accent-rgb: 37 99 235;
   --color-accent-bright-rgb: 59 130 246;
   --color-accent-deep-rgb: 29 78 216;
-  --color-plate-rgb: 242 246 255;
+  --color-plate-rgb: 242 244 247;
 
   --color-canvas: rgb(var(--color-canvas-rgb));
   --color-surface: rgb(var(--color-surface-rgb));
+  --color-obsidian: rgb(var(--color-obsidian-rgb));
+  --color-obsidian-elevated: rgb(var(--color-obsidian-elevated-rgb));
   --color-ink: rgb(var(--color-ink-rgb));
   --color-ink-soft: rgb(var(--color-ink-soft-rgb));
   --color-muted: rgb(var(--color-muted-rgb));
@@ -35,29 +34,28 @@
   --color-accent-bright: rgb(var(--color-accent-bright-rgb));
   --color-accent-deep: rgb(var(--color-accent-deep-rgb));
   --color-plate: rgb(var(--color-plate-rgb));
-  --color-hairline: rgba(17, 17, 17, 0.14);
+
+  --color-hairline: rgba(17, 17, 17, 0.11);
+  --color-hairline-dark: rgba(255, 255, 255, 0.12);
+  --color-card-border: rgba(17, 17, 17, 0.14);
+  --color-card-border-hover: rgba(17, 17, 17, 0.42);
+  --color-card-border-dark: rgba(255, 255, 255, 0.14);
+  --color-card-border-dark-hover: rgba(255, 255, 255, 0.36);
   --color-tag-bg: rgba(37, 99, 235, 0.06);
   --color-tag-border: rgba(37, 99, 235, 0.25);
 
-  /* Radius (1.2): sharp or near-sharp. No squircles, no pills. */
-  --radius-sm: 2px;
-  --radius-lg: 4px;
+  --radius-sm: 4px;
+  --radius-lg: 12px;
 
-  /* Border (1.3): hairline rules only. No shadows anywhere.
-     Cards separate from the canvas with a 1px hairline; hover
-     deepens the border, never adds elevation. */
-  --color-card-border: rgba(17, 17, 17, 0.18);
-  --color-card-border-hover: rgba(17, 17, 17, 0.5);
-
-  /* Motion (4) */
+  /* Custom fluid motion curves — never linear or ease-in-out */
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fluid: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* ------------------------------------------------------------
-   Fonts (2.3). Self-hosted woff2 in /public/fonts, no CDN calls.
-   General Sans is the only display/body family. JetBrains Mono
-   carries labels, index numbers, and data. No serif on the site.
+   Self-hosted General Sans fallback (Geist + Hedvig Letters Serif
+   loaded in index.html; JetBrains Mono completely removed)
    ------------------------------------------------------------ */
 @font-face {
   font-family: "General Sans";
@@ -87,27 +85,6 @@
   font-style: normal;
   font-display: swap;
 }
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-500.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  src: url("/fonts/jetbrains-mono-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 /* ------------------------------------------------------------
    Base
@@ -115,17 +92,25 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
   }
 
   body {
-    background-color: var(--color-canvas);
+    background-color: var(--color-obsidian);
     color: var(--color-ink);
+    font-family: "General Sans", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
-  /* Fixed header never covers anchor targets */
+  /* Section scroll margins — #projects lands cleanly on pure white with no dark strip */
   [id] {
-    scroll-margin-top: 88px;
+    scroll-margin-top: 96px;
+  }
+  #projects,
+  #about,
+  #contact {
+    scroll-margin-top: 0px;
   }
 
   ::selection {
@@ -134,93 +119,130 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-bright);
     outline-offset: 2px;
   }
 }
 
 /* ------------------------------------------------------------
-   Components
+   GPU-safe fixed film-grain overlay (rendered once on viewport,
+   never attached to scrolling containers)
+   ------------------------------------------------------------ */
+.viewport-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* ------------------------------------------------------------
+   Components & Tactile Architecture
    ------------------------------------------------------------ */
 @layer components {
-  /* Heroes use 100dvh with svh fallback (3.2) */
   .hero-min {
     min-height: 100svh;
     min-height: 100dvh;
   }
 
-  /* Large metric figures (3.6) */
   .metric-num {
     font-variant-numeric: lining-nums tabular-nums;
   }
 
-  /* Swiss underline that grows on hover (4.3) */
+  /* Subtle '+' crosshair architectural grid for the dark footer */
+  .crosshair-grid {
+    background-image: url("data:image/svg+xml,%3Csvg width='72' height='72' viewBox='0 0 72 72' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M36 31v10M31 36h10' stroke='rgba(255,255,255,0.085)' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 72px 72px;
+  }
+
+  /* Double-Bezel machined containers (concentric outer + inner core) */
+  .bezel-light {
+    padding: 8px;
+    border-radius: 18px;
+    background-color: #f1f3f6;
+    border: 1px solid rgba(17, 17, 17, 0.07);
+  }
+  .bezel-light-core {
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: #ffffff;
+    box-shadow: 0 1px 2px rgba(17, 17, 17, 0.04);
+  }
+
+  .bezel-dark {
+    padding: 7px;
+    border-radius: 18px;
+    background-color: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+  }
+  .bezel-dark-core {
+    border-radius: 11px;
+    overflow: hidden;
+    background-color: #0d0e12;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+
+  /* Growing editorial underline */
   .link-underline {
     background-image: linear-gradient(currentColor, currentColor);
-    background-size: 0% 2px;
+    background-size: 0% 1.5px;
     background-position: 0 100%;
     background-repeat: no-repeat;
-    transition: background-size 250ms var(--ease-ui), color 250ms var(--ease-ui);
-  }
-  .link-underline:hover {
-    background-size: 100% 2px;
+    transition: background-size 280ms var(--ease-fluid), color 220ms var(--ease-ui);
   }
 
-  /* Swiss card: 1px hairline border, flat surface. Hover deepens
-     the border and nudges up 2px; no shadow, no elevation (3.5) */
-  .swiss-card {
-    transition: transform 200ms var(--ease-ui), border-color 200ms var(--ease-ui);
+  /* Below-hero tools logo marquee */
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
-  .swiss-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--color-card-border-hover);
+  .marquee-track {
+    animation: tools-marquee 38s linear infinite;
+    will-change: transform;
+  }
+  @media (hover: hover) {
+    .marquee-shell:hover .marquee-track {
+      animation-play-state: paused;
+    }
+  }
+  @keyframes tools-marquee {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
   }
 
-  /* Press feedback for buttons (4.1) */
+  /* Haptic press feedback on all interactive buttons & links */
   .pressable {
-    transition: transform 120ms var(--ease-ui), border-color 200ms var(--ease-ui);
+    transition: transform 140ms var(--ease-ui), border-color 220ms var(--ease-ui), background-color 220ms var(--ease-ui), color 220ms var(--ease-ui);
   }
   .pressable:active {
     transform: scale(0.97);
   }
 
-  /* Projects row (3.5, revised 2026-10-31): a fixed leading edge and no
-     boxes. Number rail, prose, actions, media plate, in that order.
-     The media moves above the actions on mobile. */
-  .project-row {
-    display: grid;
-    grid-template-columns: 3rem minmax(0, 1fr) 26rem;
-    grid-template-areas:
-      "idx text media"
-      "idx actions media";
-    column-gap: 2.5rem;
-    row-gap: 1.75rem;
-    align-items: start;
-    padding: 3.5rem 0;
+  /* Media zoom scoped to hover-capable pointers only */
+  .gallery-card-media {
+    transition: transform 700ms var(--ease-fluid);
   }
-  .project-row .row-idx { grid-area: idx; }
-  .project-row .row-text { grid-area: text; }
-  .project-row .row-actions { grid-area: actions; }
-  .project-row .row-media { grid-area: media; }
 
-  @media (max-width: 767px) {
-    .project-row {
-      grid-template-columns: 1fr;
-      grid-template-areas:
-        "text"
-        "media"
-        "actions";
-      row-gap: 1.5rem;
-      padding: 2.5rem 0;
+  @media (hover: hover) {
+    .link-underline:hover {
+      background-size: 100% 1.5px;
     }
-    .project-row .row-idx { display: none; }
+    .group:hover .gallery-card-media {
+      transform: scale(1.03);
+    }
   }
 }
 
 /* ------------------------------------------------------------
-   Case study accent system (CASE-STUDY-SYSTEM.md section 2)
-   One accent hue per page. The .case-<slug> wrapper on each case
-   page body swaps the three accent tokens; site chrome stays blue.
+   Case study accent system (one accent hue per project page)
    ------------------------------------------------------------ */
 .case-amber {
   --case-accent: #b45309;
@@ -257,15 +279,37 @@
   --case-accent-deep: #9f1239;
   --case-accent-bright: #e11d48;
 }
-/* Vigil runs a strict monochrome interface, so its page carries graphite
-   instead of a hue. The chrome stays blue. */
 .case-graphite {
   --case-accent: #334155;
   --case-accent-deep: #1e293b;
   --case-accent-bright: #475569;
 }
 
-/* Diagram slot contract (CASE-STUDY-SYSTEM.md section 4) */
+/* Diagram slot: machined Double-Bezel studio plate when a real SVG exists;
+   dashed fallback only when no diagram asset is registered. */
+.diagram-frame {
+  padding: 8px;
+  border-radius: 16px;
+  background-color: #f1f3f6;
+  border: 1px solid rgba(17, 17, 17, 0.08);
+}
+.diagram-frame-core {
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #ffffff;
+  padding: 12px;
+}
+.diagram-frame-ink {
+  padding: 8px;
+  border-radius: 16px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.diagram-frame-ink .diagram-frame-core {
+  background-color: #ffffff;
+  padding: 12px;
+}
+
 .diagram-slot {
   display: flex;
   flex-direction: column;
@@ -273,14 +317,13 @@
   justify-content: center;
   gap: 6px;
   min-height: 240px;
-  border: 1px dashed color-mix(in srgb, var(--case-accent) 45%, transparent);
-  border-radius: var(--radius-lg);
+  border: 1px dashed color-mix(in srgb, var(--case-accent) 40%, transparent);
+  border-radius: 12px;
   background-color: color-mix(in srgb, var(--case-accent) 3%, #ffffff);
   text-align: center;
 }
-/* Ink-band variant (hero architecture slots on Soiling / RAG) */
 .diagram-slot-ink {
-  border-color: rgba(255, 255, 255, 0.35);
+  border-color: rgba(255, 255, 255, 0.25);
   background-color: rgba(255, 255, 255, 0.04);
 }
 .diagram-slot-ink .text-case-accent-deep {
@@ -290,49 +333,72 @@
   color: rgba(255, 255, 255, 0.6);
 }
 @media (min-width: 768px) {
-  .diagram-slot.ar-16x9 {
+  .diagram-slot.ar-16x9,
+  .diagram-frame.ar-16x9 .diagram-frame-core,
+  .diagram-frame-ink.ar-16x9 .diagram-frame-core {
     aspect-ratio: 16 / 9;
   }
-  .diagram-slot.ar-21x9 {
+  .diagram-slot.ar-21x9,
+  .diagram-frame.ar-21x9 .diagram-frame-core,
+  .diagram-frame-ink.ar-21x9 .diagram-frame-core {
     aspect-ratio: 21 / 9;
   }
-  .diagram-slot.ar-1x1 {
+  .diagram-slot.ar-1x1,
+  .diagram-frame.ar-1x1 .diagram-frame-core,
+  .diagram-frame-ink.ar-1x1 .diagram-frame-core {
     aspect-ratio: 1 / 1;
   }
 }
 
-/* Ink hero band (Soiling, RAG): Workbench-style inverted field */
+/* Ink hero band (Soiling, RAG): full-bleed dark editorial header */
 .case-ink-hero {
-  background-color: var(--color-ink);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: var(--color-obsidian);
   border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .case-ink-hero .case-hero-desc {
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.8);
 }
 .case-ink-hero .case-hero-meta {
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(255, 255, 255, 0.62);
 }
 
-/* Soiling signal-trace motif: dashed amber hairline under section indexes */
 .case-signal-trace {
   border-top: 1px dashed color-mix(in srgb, var(--case-accent) 45%, transparent);
 }
 
-/* RAG chunk block: small 8px accent square */
 .case-chunk {
   width: 8px;
   height: 8px;
   background-color: var(--case-accent);
-  border-radius: var(--radius-sm);
+  border-radius: 2px;
 }
 
 /* ------------------------------------------------------------
-   Reduced motion (4.5)
+   Reduced motion
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .marquee-track {
+    animation: none !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+  .marquee-track > div:first-child {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.25rem;
+  }
+  .marquee-clone {
+    display: none !important;
+  }
+  .pressable:active {
+    transform: none !important;
   }
   *,
   *::before,

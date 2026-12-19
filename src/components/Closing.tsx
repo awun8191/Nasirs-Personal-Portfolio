@@ -1,46 +1,108 @@
+import { useState } from "react";
 import Reveal from "./Reveal";
 import { CONTACTS, CLOSING_SIGN_OFF, STATUS_LINE } from "../data/site";
 
-// Closing (3.9): Swiss sign-off, contact row, mono status line. The section
-// opens with air, not a label. The ink band above it is the last change of
-// field, so the end needs no furniture: no rail number, no eyebrow.
+const EMAIL = "nasirdaud2015@gmail.com";
+
+// Dark crosshair-grid finale with editorial serif sign-off, Button-in-Button
+// email pill, inline copy confirmation, and oversized bottom-cropped "DAUDA NASIR."
 export default function Closing() {
+  const [copied, setCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${EMAIL}`;
+    }
+  };
+
   return (
-    <section id="contact" className="py-[clamp(96px,12vw,160px)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
-        <Reveal variant="fade">
-          <p className="max-w-[26ch] font-sans text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.05] tracking-[-0.02em] text-ink">
-            {CLOSING_SIGN_OFF}
-          </p>
-        </Reveal>
+    <footer
+      id="contact"
+      data-surface="dark"
+      className="crosshair-grid overflow-hidden border-t border-hairline-dark bg-obsidian pt-28 text-white md:pt-36"
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 md:px-10">
+        <div className="grid gap-14 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:items-end">
+          <Reveal variant="fade">
+            <h2 className="max-w-[18ch] font-serif text-[clamp(2.25rem,4.8vw,4.25rem)] font-normal leading-[1.06] tracking-[-0.025em] text-white text-balance">
+              {CLOSING_SIGN_OFF}
+            </h2>
 
-        <Reveal delay={0.08}>
-          <div className="mt-14 flex flex-col gap-2 md:flex-row md:flex-wrap md:gap-x-12 md:gap-y-3">
-            {CONTACTS.map((contact) => (
+            <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
-                key={contact.label}
-                href={contact.href}
-                target={contact.href.startsWith("http") ? "_blank" : undefined}
-                rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                aria-label={
-                  contact.label === "Email"
-                    ? "Send email to Dauda Nasir"
-                    : `Visit Dauda Nasir on ${contact.label}`
-                }
-                className="flex min-h-11 items-center font-mono text-sm uppercase tracking-[0.18em] text-ink link-underline hover:text-accent"
+                href={`mailto:${EMAIL}`}
+                className="group pressable inline-flex h-12 items-center gap-4 rounded-full bg-white pl-6 pr-2 text-sm font-medium text-ink transition-colors hover:bg-white/92"
               >
-                {contact.label}
+                <span>{EMAIL}</span>
+                <span
+                  aria-hidden="true"
+                  className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-px group-hover:translate-x-0.5"
+                >
+                  ↗
+                </span>
               </a>
-            ))}
-          </div>
-        </Reveal>
 
-        <Reveal variant="fade" delay={0.16}>
-          <p className="mt-14 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-            {STATUS_LINE}
-          </p>
-        </Reveal>
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="pressable inline-flex h-12 items-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-medium text-white/85 backdrop-blur-md transition-colors hover:border-white/35 hover:text-white"
+              >
+                {copied ? "Copied ✓" : "Copy address"}
+              </button>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:justify-self-end">
+            <div className="flex flex-col gap-1 sm:flex-row sm:gap-8 lg:flex-col lg:gap-1.5">
+              {CONTACTS.map((contact) => (
+                <a
+                  key={contact.label}
+                  href={contact.href}
+                  target={contact.href.startsWith("http") ? "_blank" : undefined}
+                  rel={contact.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                  aria-label={
+                    contact.label === "Email"
+                      ? "Send email to Dauda Nasir"
+                      : `Visit Dauda Nasir on ${contact.label}`
+                  }
+                  className="inline-flex min-h-11 items-center gap-2.5 text-base text-white/80 transition-colors hover:text-white"
+                >
+                  <span className="link-underline">{contact.label}</span>
+                  {contact.href.startsWith("http") && (
+                    <span aria-hidden="true" className="text-white/45">
+                      ↗
+                    </span>
+                  )}
+                </a>
+              ))}
+            </div>
+
+            <p className="mt-7 inline-flex items-center gap-2.5 text-sm text-white/60">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-accent-bright" />
+              {STATUS_LINE}
+            </p>
+          </Reveal>
+        </div>
+
+        <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/45">
+          <span>© 2026 Dauda Nasir</span>
+          <span>ABUAD · Nigeria</span>
+        </div>
       </div>
-    </section>
+
+      {/* Oversized bottom-cropped editorial display wordmark */}
+      <div
+        aria-hidden="true"
+        className="mt-12 select-none overflow-hidden px-3 md:mt-16 md:px-6"
+      >
+        <p className="-mb-[0.14em] whitespace-nowrap text-center font-serif text-[clamp(2.4rem,12vw,13rem)] font-normal uppercase leading-[0.88] tracking-[-0.025em] text-white">
+          Dauda Nasir<span className="text-accent-bright">.</span>
+        </p>
+      </div>
+    </footer>
   );
 }

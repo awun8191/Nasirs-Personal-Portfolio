@@ -1,157 +1,350 @@
+import { useState } from "react";
 import Reveal from "./Reveal";
-import { PROJECTS } from "../data/site";
-import type { ProjectEntry } from "../data/site";
+import { PROJECT_FILTERS, PROJECTS } from "../data/site";
+import type { ProjectCategory, ProjectEntry } from "../data/site";
 
-// Projects (3.5, revised 2026-10-31).
-// No tags, no metric rows, no pipeline strips, no boxes. Each row is a number,
-// a title, two or three sentences, one action, and a media plate. The leading
-// edge never moves: the number rail holds the left column on every row.
-// Copy is ASD-STE100: short sentences, active voice, facts in prose.
+// Stark museum-white gallery interlude. Breaks identical-card monotony with a
+// full-width Double-Bezel flagship spread (Vigil), a 3-phone Flutter studio
+// showcase (Engineering Hub), an architecture schematic plate (RAG), and a
+// staggered 2-column editorial gallery with minimal, calm typography.
 
 const DISPLAY_ORDER = [
   "vigil",
   "engineering-hub",
-  "queen-brique",
+  "awun",
   "elegant-radiance-luxe",
   "rag",
-  "nuesa-website",
   "nuesa",
-  "awun",
+  "queen-brique",
+  "nuesa-website",
 ] as const;
 
-const pad = (index: number) => String(index + 1).padStart(2, "0");
+type FilterValue = "ALL" | ProjectCategory;
+
+const FILTER_LABELS: Record<FilterValue, string> = {
+  ALL: "All",
+  "AI / BACKEND": "AI & Backend",
+  WEB: "Web",
+  MOBILE: "Mobile",
+};
 
 type SecondaryLink = { label: string; href: string };
 
-function ProjectRow({ entry, index }: { entry: ProjectEntry; index: number }) {
+function getSecondaryLinks(entry: ProjectEntry): SecondaryLink[] {
   const isCaseStudy = entry.href.startsWith("/");
-  const primaryLabel = isCaseStudy ? "Read the case study" : "Visit the live site";
-  const mediaHref = entry.liveUrl ?? entry.href;
+  const links: SecondaryLink[] = [];
+  if (isCaseStudy && entry.liveUrl) links.push({ label: "Live site", href: entry.liveUrl });
+  if (entry.playStoreUrl) links.push({ label: "Play Store", href: entry.playStoreUrl });
+  if (entry.githubUrl) links.push({ label: "GitHub", href: entry.githubUrl });
+  return links;
+}
 
-  const secondary: SecondaryLink[] = [];
-  if (isCaseStudy && entry.liveUrl) secondary.push({ label: "Live site", href: entry.liveUrl });
-  if (entry.playStoreUrl) secondary.push({ label: "Play Store", href: entry.playStoreUrl });
-  if (entry.githubUrl) secondary.push({ label: "GitHub", href: entry.githubUrl });
-
+// Bespoke 3-phone fanned studio composition using Engineering Hub's real Flutter screens.
+function EngineeringHubVisual() {
   return (
-    <article data-project={entry.id} className="project-row group">
-      <div className="row-idx" aria-hidden="true">
-        <p className="font-mono text-xs tracking-[0.16em] text-accent">{pad(index)}</p>
-        <span className="mt-3 block h-11 w-px bg-accent/35" />
+    <div className="relative flex aspect-[16/10] w-full items-center justify-center overflow-hidden bg-[#0c1210] px-6 pt-8">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 70% 65% at 50% 85%, rgba(16, 185, 129, 0.22), transparent 72%)",
+        }}
+      />
+      <div className="relative flex items-end justify-center gap-3 md:gap-4">
+        <div className="w-[26%] -rotate-3 translate-y-4 overflow-hidden rounded-t-[14px] border border-white/15 bg-white shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-0.5 group-hover:-rotate-6">
+          <img
+            src="/projects/2.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="w-full object-cover object-top"
+          />
+        </div>
+        <div className="z-10 w-[31%] translate-y-1 overflow-hidden rounded-t-[16px] border border-white/20 bg-white shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-2">
+          <img
+            src="/projects/1.png"
+            alt="Engineering Hub Flutter Android app home and course mastery screen"
+            loading="lazy"
+            decoding="async"
+            className="w-full object-cover object-top"
+          />
+        </div>
+        <div className="w-[26%] rotate-3 translate-y-4 overflow-hidden rounded-t-[14px] border border-white/15 bg-white shadow-2xl transition-transform duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:-translate-y-0.5 group-hover:rotate-6">
+          <img
+            src="/projects/3.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            className="w-full object-cover object-top"
+          />
+        </div>
       </div>
+    </div>
+  );
+}
 
-      <Reveal className="row-text">
-        <p className="font-mono text-xs tracking-[0.16em] text-accent md:hidden">
-          {pad(index)}
-        </p>
-        <h3 className="mt-2 font-sans text-[clamp(1.75rem,3vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.025em] text-ink md:mt-0">
-          {entry.title}
-        </h3>
-        <p className="mt-4 max-w-[46ch] font-sans text-base leading-[1.6] text-ink-soft md:text-[1.0625rem]">
-          {entry.line}
-        </p>
-      </Reveal>
-
-      <Reveal variant="fade" className="row-actions flex flex-wrap items-center gap-x-6 gap-y-3">
+// Flagship full-width spread for Vigil so its minimalist white UI floats
+// inside a tactile Double-Bezel stage rather than blending into a white card.
+function FlagshipSpread({ entry }: { entry: ProjectEntry }) {
+  const secondary = getSecondaryLinks(entry);
+  return (
+    <Reveal className="mb-20 md:mb-28">
+      <article
+        data-project={entry.id}
+        className="group grid items-center gap-8 lg:grid-cols-12 lg:gap-12"
+      >
         <a
           href={entry.href}
-          target={isCaseStudy ? undefined : "_blank"}
-          rel={isCaseStudy ? undefined : "noopener noreferrer"}
-          aria-label={
-            isCaseStudy ? `Read the ${entry.title} case study` : `Visit the ${entry.title} website`
-          }
-          className="group/more inline-flex min-h-11 items-center gap-3 text-ink"
+          aria-label={`Read the ${entry.title} case study`}
+          className="bezel-light block lg:col-span-7"
         >
-          <span className="text-[0.9375rem] font-medium underline-offset-4 group-hover/more:underline">
-            {primaryLabel}
-          </span>
-          <span
-            aria-hidden="true"
-            className="grid h-10 w-10 place-items-center rounded-full bg-accent text-white transition-transform duration-200 ease-ui group-hover/more:translate-x-1"
-          >
-            →
-          </span>
+          <div className="bezel-light-core">
+            {entry.visual && (
+              <img
+                src={entry.visual.src}
+                alt={entry.visual.alt}
+                loading="lazy"
+                decoding="async"
+                className="gallery-card-media aspect-[16/10] w-full object-cover object-top"
+              />
+            )}
+          </div>
         </a>
 
-        {secondary.length > 0 && (
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <div className="lg:col-span-5">
+          <p className="text-sm font-medium text-accent-deep">Flagship · Open source</p>
+          <h3 className="mt-2 font-serif text-[clamp(2.25rem,3.6vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.02em] text-ink text-balance">
+            {entry.title}
+          </h3>
+          <p className="mt-4 max-w-[44ch] text-base leading-[1.65] text-ink-soft text-pretty">
+            {entry.line}
+          </p>
+          <p className="mt-5 text-sm text-muted">
+            46 API paths · 612 tests · PostgreSQL 16 + Docker
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a
+              href={entry.href}
+              className="group/cta pressable inline-flex h-12 items-center gap-4 rounded-full bg-ink pl-6 pr-2 text-sm font-medium text-white transition-colors hover:bg-ink/90"
+            >
+              <span>Read case study</span>
+              <span
+                aria-hidden="true"
+                className="grid h-8 w-8 place-items-center rounded-full bg-accent text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/cta:translate-x-0.5"
+              >
+                →
+              </span>
+            </a>
+
             {secondary.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={`Open ${link.label} for ${entry.title}`}
-                className="inline-flex min-h-11 items-center font-mono text-[11px] uppercase tracking-[0.12em] text-ink-soft hover:text-ink"
+                className="link-underline inline-flex min-h-11 items-center text-sm font-medium text-ink-soft hover:text-ink"
               >
                 {link.label} ↗
               </a>
             ))}
           </div>
-        )}
-      </Reveal>
+        </div>
+      </article>
+    </Reveal>
+  );
+}
 
-      {entry.visual && (
-        <Reveal variant="scale" className="row-media">
+function GalleryCard({
+  entry,
+  staggered,
+  delay,
+}: {
+  entry: ProjectEntry;
+  staggered: boolean;
+  delay: number;
+}) {
+  const isCaseStudy = entry.href.startsWith("/");
+  const primaryLabel = isCaseStudy ? "Read case study" : "Visit live site";
+  const mediaHref = isCaseStudy ? entry.href : entry.liveUrl ?? entry.href;
+  const secondary = getSecondaryLinks(entry);
+
+  return (
+    <Reveal
+      variant="rise"
+      delay={delay}
+      className={staggered ? "md:mt-20" : undefined}
+    >
+      <article data-project={entry.id} className="group flex flex-col">
+        <a
+          href={mediaHref}
+          target={isCaseStudy ? undefined : "_blank"}
+          rel={isCaseStudy ? undefined : "noopener noreferrer"}
+          aria-label={`Open ${entry.title}`}
+          className="bezel-light block"
+        >
+          <div className="bezel-light-core">
+            {entry.id === "engineering-hub" ? (
+              <EngineeringHubVisual />
+            ) : (
+              entry.visual && (
+                <img
+                  src={entry.visual.src}
+                  alt={entry.visual.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className={`gallery-card-media aspect-[16/10] w-full ${
+                    entry.visual.contain
+                      ? "bg-white object-contain p-5 md:p-7"
+                      : "object-cover object-top"
+                  }`}
+                />
+              )
+            )}
+          </div>
+        </a>
+
+        <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <h3 className="font-serif text-[clamp(1.65rem,2.4vw,2.15rem)] font-normal leading-[1.12] tracking-[-0.02em] text-ink">
+            <a
+              href={entry.href}
+              target={isCaseStudy ? undefined : "_blank"}
+              rel={isCaseStudy ? undefined : "noopener noreferrer"}
+              className="transition-colors hover:text-accent-deep"
+            >
+              {entry.title}
+            </a>
+          </h3>
+          <span className="text-xs font-medium text-accent-deep">
+            {entry.fact.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace("Pdfs", "PDFs").replace("Ai", "AI")}
+          </span>
+        </div>
+
+        <p className="mt-2.5 max-w-[54ch] text-[0.95rem] leading-[1.62] text-ink-soft text-pretty">
+          {entry.line}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1">
           <a
-            href={mediaHref}
+            href={entry.href}
             target={isCaseStudy ? undefined : "_blank"}
             rel={isCaseStudy ? undefined : "noopener noreferrer"}
-            aria-label={`Open ${entry.title}`}
-            className="group/img block overflow-hidden bg-plate"
+            className="group/link inline-flex min-h-11 items-center gap-2 text-sm font-medium text-ink transition-colors hover:text-accent-deep"
           >
-            <img
-              src={entry.visual.src}
-              alt={entry.visual.alt}
-              loading="lazy"
-              className={`w-full transition-transform duration-500 ease-ui group-hover/img:scale-[1.02] ${
-                entry.visual.contain
-                  ? "aspect-[4/3] object-contain p-12 md:p-16"
-                  : "aspect-[4/3] object-cover"
-              }`}
-            />
+            <span className="link-underline">{primaryLabel}</span>
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/link:translate-x-1"
+            >
+              {isCaseStudy ? "→" : "↗"}
+            </span>
           </a>
-        </Reveal>
-      )}
-    </article>
+
+          {secondary.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center text-sm text-muted transition-colors hover:text-ink"
+            >
+              {link.label} ↗
+            </a>
+          ))}
+        </div>
+      </article>
+    </Reveal>
   );
 }
 
 export default function Projects() {
+  const [filter, setFilter] = useState<FilterValue>("ALL");
+
+  const ordered = DISPLAY_ORDER.map((id) =>
+    PROJECTS.find((project) => project.id === id)
+  ).filter((p): p is ProjectEntry => Boolean(p));
+
+  const visible =
+    filter === "ALL"
+      ? ordered
+      : ordered.filter((p) => p.categories.includes(filter));
+
+  const flagship = visible.find((p) => p.id === "vigil") ?? null;
+  const gridItems = flagship ? visible.filter((p) => p.id !== flagship.id) : visible;
+
   return (
-    <section id="projects" className="py-[clamp(96px,12vw,160px)]">
-      <div className="mx-auto w-full max-w-[1200px] px-6 md:px-10">
+    <section
+      id="projects"
+      data-surface="light"
+      className="bg-canvas pt-28 text-ink md:pt-36"
+    >
+      <div className="mx-auto w-full max-w-[1360px] px-5 md:px-10">
         <Reveal variant="fade">
-          <div className="md:pl-[calc(3rem+2.5rem)]">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-accent">
-              The Work
-            </p>
-            <h2 className="mt-4 max-w-[20ch] font-sans text-[clamp(2rem,4.5vw,3.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-ink md:max-w-none md:text-balance">
-              Seven systems, built and deployed
-            </h2>
+          <div className="flex flex-col gap-8 border-b border-hairline pb-10 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 className="font-serif text-[clamp(2.4rem,5vw,4.25rem)] font-normal leading-[1.06] tracking-[-0.025em] text-ink text-balance">
+                Selected systems
+              </h2>
+              <p className="mt-3 max-w-[48ch] text-base text-ink-soft">
+                Eight shipped builds spanning self-hosted AI runtimes, edtech platforms, and hybrid cloud commerce.
+              </p>
+            </div>
+
+            <div
+              className="inline-flex flex-wrap items-center gap-1 self-start rounded-full bg-[#f1f3f6] p-1 lg:self-end"
+              role="group"
+              aria-label="Filter projects by discipline"
+            >
+              {PROJECT_FILTERS.map((cat) => {
+                const selected = filter === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => setFilter(cat)}
+                    className={`pressable rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                      selected
+                        ? "bg-ink text-white"
+                        : "text-ink-soft hover:text-ink"
+                    }`}
+                  >
+                    {FILTER_LABELS[cat]}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </Reveal>
 
-        <div className="mt-12 md:mt-16">
-          {DISPLAY_ORDER.map((id, index) => {
-            const entry = PROJECTS.find((project) => project.id === id);
-            if (!entry) return null;
-            return <ProjectRow key={entry.id} entry={entry} index={index} />;
-          })}
+        <div className="mt-14 md:mt-20">
+          {flagship && <FlagshipSpread entry={flagship} />}
+
+          <div className="grid grid-cols-1 items-start gap-x-12 gap-y-20 md:grid-cols-2 lg:gap-x-16 lg:gap-y-24">
+            {gridItems.map((entry, idx) => (
+              <GalleryCard
+                key={entry.id}
+                entry={entry}
+                staggered={gridItems.length >= 2 && idx % 2 === 1}
+                delay={0.04 * (idx % 2)}
+              />
+            ))}
+          </div>
         </div>
       </div>
 
-      <div className="mt-16 bg-accent-deep text-white md:mt-24">
-        <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-8 px-6 py-14 md:flex-row md:items-end md:justify-between md:px-10 md:py-16">
+      {/* Committed deep-blue full-bleed bridge before returning to dark obsidian */}
+      <div className="mt-28 bg-accent-deep text-white md:mt-36">
+        <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-8 px-5 py-16 md:flex-row md:items-end md:justify-between md:px-10 md:py-20">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/70">
-              More work
-            </p>
-            <h2 className="mt-4 max-w-[18ch] font-sans text-[clamp(1.75rem,3.5vw,2.75rem)] font-bold leading-[1.05] tracking-[-0.02em] text-white text-balance">
-              This page shows seven systems. The repository has more.
+            <h2 className="max-w-[20ch] font-serif text-[clamp(2rem,3.8vw,3.25rem)] font-normal leading-[1.08] tracking-[-0.02em] text-white text-balance">
+              More code and experiments live on GitHub.
             </h2>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.12em] text-white/70">
-              Source code, experiments, and current work
+            <p className="mt-3 text-sm text-white/80">
+              Open-source tools, backend services, and current work in progress.
             </p>
           </div>
 
@@ -159,16 +352,14 @@ export default function Projects() {
             href="https://github.com/awun8191"
             target="_blank"
             rel="noopener noreferrer"
-            className="group/repo inline-flex min-h-11 items-center gap-3 text-white"
+            className="group/repo pressable inline-flex h-12 shrink-0 items-center gap-4 self-start rounded-full bg-white pl-6 pr-2 text-sm font-medium text-ink transition-colors hover:bg-white/92 md:self-auto"
           >
-            <span className="text-[0.9375rem] font-medium underline-offset-4 group-hover/repo:underline">
-              View all repositories
-            </span>
+            <span>Explore GitHub</span>
             <span
               aria-hidden="true"
-              className="grid h-10 w-10 place-items-center rounded-full bg-white text-accent-deep transition-transform duration-200 ease-ui group-hover/repo:translate-x-1"
+              className="grid h-8 w-8 place-items-center rounded-full bg-accent-deep text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover/repo:-translate-y-px group-hover/repo:translate-x-0.5"
             >
-              →
+              ↗
             </span>
           </a>
         </div>

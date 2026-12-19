@@ -90,28 +90,29 @@ export function DiagramSlot({
   ink?: boolean;
   src?: string | null;
 }) {
+  if (src) {
+    return (
+      <div
+        className={`${ink ? "diagram-frame-ink" : "diagram-frame"} ${ASPECT_CLASS[slot.aspect]}`}
+        aria-label={slot.label}
+      >
+        <div className="diagram-frame-core flex items-center justify-center">
+          <img
+            src={src}
+            alt={slot.label}
+            className="h-full w-full object-contain"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    );
+  }
   return (
     <div
       className={`diagram-slot ${ASPECT_CLASS[slot.aspect]} ${ink ? "diagram-slot-ink" : ""}`}
-      aria-label={`Diagram slot ${slot.id}`}
+      aria-label={`Diagram ${slot.id}`}
     >
-      {src ? (
-        <img
-          src={src}
-          alt={`Diagram ${slot.id}: ${slot.label}`}
-          className="h-full w-full object-contain"
-          loading="lazy"
-        />
-      ) : (
-        <>
-          <p className="font-mono text-[0.8125rem] font-medium uppercase tracking-[0.14em] text-case-accent-deep">
-            DIAGRAM {slot.id} / {slot.label} (SLOT)
-          </p>
-          <p className="font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
-            REPLACE WITH REAL SVG LATER
-          </p>
-        </>
-      )}
+      <p className="text-sm font-medium text-case-accent-deep">{slot.label}</p>
     </div>
   );
 }
@@ -300,11 +301,11 @@ export function RuledRows({
 // Mono formula / code block (spec 6.1, 6.3).
 export function MonoBlock({ title, lines }: { title: string; lines: string[] }) {
   return (
-    <div className="min-w-0 border border-card-border">
-      <p className="border-b border-card-border bg-canvas px-4 py-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+    <div className="min-w-0 overflow-hidden rounded-[12px] border border-card-border bg-canvas">
+      <p className="border-b border-card-border bg-[#f7f8fa] px-4 py-2.5 text-xs font-medium text-ink-soft">
         {title}
       </p>
-      <pre className="max-w-full overflow-x-auto px-4 py-4 font-mono text-[0.8125rem] leading-[1.7] text-ink-soft">
+      <pre className="max-w-full overflow-x-auto px-4 py-4 font-code text-[0.8125rem] leading-[1.7] text-ink-soft">
         {lines.join("\n")}
       </pre>
     </div>
@@ -401,16 +402,13 @@ export function CaseLinksSection({
   links: CaseLinks;
 }) {
   return (
-    <section>
-      <div className="border-t border-hairline pt-6">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-          {section.index}
-        </p>
-        <h2 className="mt-3 font-sans text-2xl font-bold leading-tight tracking-[-0.01em] text-ink md:text-3xl">
+    <section id={`section-${section.index}`}>
+      <div className="border-t border-hairline pt-8">
+        <h2 className="font-serif text-2xl font-normal leading-tight tracking-[-0.015em] text-ink md:text-3xl">
           {section.title}
         </h2>
         {section.body && (
-          <p className="mt-6 max-w-[68ch] font-sans text-[1.0625rem] leading-[1.6] text-ink-soft">
+          <p className="mt-5 max-w-[65ch] text-[1.03125rem] leading-[1.68] text-ink-soft text-pretty">
             {section.body}
           </p>
         )}
@@ -437,7 +435,7 @@ export function HeroMetric({
   return (
     <div className="flex flex-col">
       <div
-        className={`metric-num font-sans text-2xl sm:text-3xl lg:text-[2.25rem] font-bold leading-tight tracking-[-0.015em] ${
+        className={`metric-num font-serif text-3xl font-normal leading-tight tracking-[-0.02em] sm:text-4xl ${
           light ? (accent ? "text-case-accent" : "text-white") : "text-ink"
         }`}
       >
@@ -445,11 +443,11 @@ export function HeroMetric({
         {metric.pending && <span className="text-case-accent">*</span>}
       </div>
       <div
-        className={`mt-2 font-mono text-[0.6875rem] uppercase tracking-[0.14em] ${
-          light ? "text-white/80" : "text-muted"
+        className={`mt-1.5 text-xs font-medium ${
+          light ? "text-white/60" : "text-muted"
         }`}
       >
-        {metric.label}
+        {metric.label.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()).replace("Api", "API").replace("Pdfs", "PDFs")}
       </div>
     </div>
   );
@@ -477,41 +475,27 @@ export function Section({
   children?: React.ReactNode;
 }) {
   const {
-    indexInline = false,
     trace = false,
     titleClassName = "text-2xl md:text-3xl",
-    bodyClassName = "max-w-[68ch]",
-    contentGap = "mt-6",
+    bodyClassName = "max-w-[65ch]",
+    contentGap = "mt-5",
   } = layout;
   return (
-    <section>
-      <div className="border-t border-hairline pt-6">
-        {indexInline ? (
-          <div className="flex flex-col gap-3 md:flex-row md:items-baseline md:justify-between">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              {section.index}
-            </p>
-            <h2
-              className={`font-sans font-bold leading-tight tracking-[-0.01em] text-ink ${titleClassName}`}
-            >
-              {section.title}
-            </h2>
-          </div>
-        ) : (
-          <>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">
-              {section.index}
-            </p>
-            <h2
-              className={`mt-3 font-sans font-bold leading-tight tracking-[-0.01em] text-ink ${titleClassName}`}
-            >
-              {section.title}
-            </h2>
-          </>
-        )}
+    <section id={`section-${section.index}`}>
+      <div className="border-t border-hairline pt-8">
+        <div className="flex items-baseline gap-4">
+          <span className="tabular-nums text-xs font-medium text-muted">
+            {section.index}
+          </span>
+          <h2
+            className={`font-serif font-normal leading-tight tracking-[-0.015em] text-ink ${titleClassName}`}
+          >
+            {section.title}
+          </h2>
+        </div>
         {trace && <div aria-hidden className="case-signal-trace mt-5 w-full" />}
         {section.body && (
-          <p className={`${contentGap} font-sans text-[1.0625rem] leading-[1.6] text-ink-soft ${bodyClassName}`}>
+          <p className={`${contentGap} text-[1.03125rem] leading-[1.7] text-ink-soft text-pretty ${bodyClassName}`}>
             {section.body}
           </p>
         )}

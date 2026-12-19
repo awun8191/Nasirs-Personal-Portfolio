@@ -1,28 +1,22 @@
-import CaseShell, { HeroDiagram } from "./CaseShell";
+import CaseShell, { CaseHeaderInk, HeroDiagram } from "./CaseShell";
 import { Section, HeroMetric } from "./primitives";
 import { soilingStudy } from "../../data/caseStudies";
-
-// ---------------------------------------------------------------------------
-// Soiling Detection System: The Instrument Panel (Solar Amber)
-// Mono-forward. Ink hero with giant amber headline numbers, dashed
-// signal-trace hairlines under section indexes, hardware gallery.
-// ---------------------------------------------------------------------------
 
 const GALLERY = [
   {
     src: "/projects/soiling-schematic.jpg",
     alt: "Circuit schematic of the soiling detection prototype",
-    caption: "CIRCUIT SCHEMATIC",
+    caption: "Circuit schematic",
   },
   {
     src: "/projects/soiling-breadboard.jpg",
     alt: "Breadboard view of the sensor and control electronics",
-    caption: "BREADBOARD VIEW",
+    caption: "Breadboard view",
   },
   {
     src: "/projects/soiling-prototype.jpg",
     alt: "Assembled prototype on the acrylic chassis with cleaning carriage",
-    caption: "PROTOTYPE",
+    caption: "Assembled prototype",
   },
 ];
 
@@ -34,22 +28,9 @@ export default function SoilingCaseStudy() {
     <CaseShell
       slug={study.slug}
       hero={
-        <section className="case-ink-hero mt-10 -mx-6 px-6 py-[clamp(56px,8vw,88px)] md:-mx-10 md:px-10">
-          <div className="flex flex-col gap-4">
-            <p className="font-mono text-[clamp(1.1875rem,2vw,1.375rem)] font-bold uppercase tracking-[0.18em] text-case-accent">
-              {study.kicker}
-            </p>
-            <h1 className="font-sans text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.02] tracking-[-0.02em] text-white">
-              {study.title}
-            </h1>
-            <p className="case-hero-meta font-mono text-sm uppercase tracking-[0.14em]">
-              {study.meta}
-            </p>
-            <p className="case-hero-desc max-w-[68ch] font-sans text-[1.0625rem] leading-[1.6]">
-              {study.description}
-            </p>
-          </div>
-          <div className="mt-10 grid gap-8 md:grid-cols-2 md:gap-6">
+        <section>
+          <CaseHeaderInk study={study} />
+          <div className="mt-10 grid gap-8 sm:grid-cols-2 md:max-w-lg md:gap-10">
             {study.hero?.headlineMetrics?.map((m) => (
               <HeroMetric key={m.key} metric={m} light accent />
             ))}
@@ -67,7 +48,7 @@ export default function SoilingCaseStudy() {
           <Section key="06" section={study.sections[5]} layout={{ trace: true }} studySlug={study.slug} />
 
           {/* 07 THE PAPER + hardware gallery */}
-          <section>
+          <section id="section-07">
             <div className="border-t border-hairline pt-6">
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">07</p>
               <h2 className="mt-3 font-sans text-2xl font-bold leading-tight tracking-[-0.01em] text-ink md:text-3xl">
@@ -96,25 +77,26 @@ export default function SoilingCaseStudy() {
             </div>
           </section>
 
-          {/* Hardware gallery: real repo photos, hairline framed */}
+          {/* Hardware gallery: real repo photos in Double-Bezel frames */}
           <section>
-            <div className="border-t border-hairline pt-6">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-muted">GALLERY</p>
-              <h2 className="mt-3 font-sans text-2xl font-bold leading-tight tracking-[-0.01em] text-ink md:text-3xl">
+            <div className="border-t border-hairline pt-8">
+              <h2 className="font-serif text-2xl font-normal leading-tight tracking-[-0.015em] text-ink md:text-3xl">
                 The Build
               </h2>
               <div className="mt-6 grid gap-6 md:grid-cols-3">
                 {GALLERY.map((img) => (
                   <figure key={img.src}>
-                    <div className="overflow-hidden rounded-sm border border-card-border">
-                      <img
-                        src={img.src}
-                        alt={img.alt}
-                        loading="lazy"
-                        className="aspect-[4/3] w-full object-cover"
-                      />
+                    <div className="bezel-light">
+                      <div className="bezel-light-core">
+                        <img
+                          src={img.src}
+                          alt={img.alt}
+                          loading="lazy"
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                      </div>
                     </div>
-                    <figcaption className="mt-3 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-muted">
+                    <figcaption className="mt-3 text-xs font-medium text-muted">
                       {img.caption}
                     </figcaption>
                   </figure>
